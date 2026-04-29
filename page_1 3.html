@@ -1,0 +1,732 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل التحول الكامل</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Arial, sans-serif;
+      background: #f7f8fa;
+      color: #1a1a1a;
+      line-height: 1.9;
+      direction: rtl;
+    }
+
+    /* ── Cover ── */
+    .cover {
+      min-height: 100vh;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 24px;
+      border-bottom: 4px solid #e63946;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: #e63946;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 6px 18px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+    }
+    .cover h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #111;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .cover-sub {
+      font-size: 1.05rem;
+      color: #555;
+      max-width: 520px;
+    }
+    .cover-warning {
+      margin-top: 48px;
+      background: #fff8e1;
+      border-right: 4px solid #f9a825;
+      padding: 14px 20px;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      color: #5d4037;
+      max-width: 520px;
+      text-align: right;
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 6px;
+      padding: 32px 36px;
+      margin-bottom: 56px;
+    }
+    .toc h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #e63946;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+    .toc ol {
+      padding-right: 20px;
+      counter-reset: toc-counter;
+      list-style: none;
+    }
+    .toc ol li {
+      counter-increment: toc-counter;
+      padding: 6px 0;
+      font-size: 0.97rem;
+      color: #222;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .toc ol li::before {
+      content: counter(toc-counter) ".";
+      color: #e63946;
+      font-weight: 700;
+      min-width: 22px;
+    }
+    .toc ol li a { color: inherit; text-decoration: none; }
+    .toc ol li a:hover { color: #e63946; }
+
+    /* ── Section headings ── */
+    .section { margin-bottom: 56px; }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #111;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #e63946;
+    }
+    .section-title span.num {
+      color: #e63946;
+      margin-left: 8px;
+    }
+    h3.sub-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #333;
+      margin: 28px 0 12px;
+    }
+
+    /* ── Warning / note boxes ── */
+    .box-warning {
+      background: #fff8e1;
+      border-right: 4px solid #f9a825;
+      padding: 14px 18px;
+      border-radius: 4px;
+      font-size: 0.97rem;
+      color: #5d4037;
+      margin-bottom: 20px;
+    }
+    .box-tip {
+      background: #e8f5e9;
+      border-right: 4px solid #43a047;
+      padding: 14px 18px;
+      border-radius: 4px;
+      font-size: 0.97rem;
+      color: #1b5e20;
+      margin-bottom: 20px;
+    }
+    .box-info {
+      background: #e3f2fd;
+      border-right: 4px solid #1e88e5;
+      padding: 14px 18px;
+      border-radius: 4px;
+      font-size: 0.97rem;
+      color: #0d47a1;
+      margin-bottom: 20px;
+    }
+
+    /* ── Lists ── */
+    ul.checklist {
+      list-style: none;
+      padding-right: 0;
+    }
+    ul.checklist li {
+      padding: 6px 0 6px 0;
+      padding-right: 26px;
+      position: relative;
+      font-size: 0.97rem;
+      color: #222;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    ul.checklist li::before {
+      content: "•";
+      position: absolute;
+      right: 4px;
+      color: #e63946;
+      font-weight: 900;
+    }
+    ul.checklist li:last-child { border-bottom: none; }
+
+    /* ── Tables ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin: 20px 0;
+    }
+    th {
+      background: #e63946;
+      color: #fff;
+      padding: 10px 14px;
+      font-weight: 700;
+      text-align: right;
+    }
+    td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #eee;
+      text-align: right;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #fafafa; }
+
+    /* ── Day header pills ── */
+    .day-block {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .day-header {
+      background: #111;
+      color: #fff;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .day-body {
+      padding: 16px 20px;
+    }
+
+    /* ── Images ── */
+    figure {
+      margin: 24px 0;
+      text-align: center;
+    }
+    figure img {
+      max-width: 100%;
+      border-radius: 6px;
+      border: 1px solid #e8e8e8;
+    }
+    figcaption {
+      font-size: 0.83rem;
+      color: #888;
+      margin-top: 6px;
+    }
+
+    /* ── Divider ── */
+    hr.section-hr {
+      border: none;
+      border-top: 1px solid #e8e8e8;
+      margin: 48px 0;
+    }
+
+    /* ── Code/example block ── */
+    .example-block {
+      background: #f1f3f5;
+      border-radius: 6px;
+      padding: 16px 20px;
+      font-size: 0.93rem;
+      color: #222;
+      margin: 16px 0;
+      font-family: 'Cairo', monospace;
+    }
+
+    /* ── Supplement grid ── */
+    .supp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .supp-card {
+      background: #fff;
+      border: 1px solid #e8e8e8;
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .supp-card .supp-name {
+      font-weight: 700;
+      font-size: 0.97rem;
+      color: #111;
+      margin-bottom: 4px;
+    }
+    .supp-card .supp-brand {
+      font-size: 0.82rem;
+      color: #555;
+      line-height: 1.5;
+    }
+    .supp-card .supp-dose {
+      font-size: 0.82rem;
+      color: #e63946;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .cover h1 { font-size: 2rem; }
+      .supp-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+
+</head><body>
+
+<!-- ═══════════════ COVER ═══════════════ -->
+<div class="cover" data-cid="7Uz6C3">
+  <div class="cover-badge" data-cid="jcaKxq">الدليل الشامل</div>
+  <h1 data-cid="VttE0Z" style="" class=""><span class="color" style="color:#CB9434" data-cid="EZqJfm">RSKY</span>'S<span class="color" style="color:#CB9434" data-cid="jS63tP"> </span>TRANSFORMATION<br data-cid="mF8StL"></h1>
+  <p class="cover-sub" data-cid="CXP_Db">تغذية · تمارين · مكملات · بشرة وشعر — كل ما تحتاجه في مكان واحد</p>
+  <div class="cover-warning" data-cid="DqYDrO">
+    <strong data-cid="GcVpxx">ملاحظة</strong> — هذا الملف للاستخدام الشخصي فقط بدون متابعة أو دعم بعد الإرسال.
+  </div>
+</div>قق
+
+<!-- ═══════════════ BODY ═══════════════ -->
+<div class="container" data-cid="Mxy-eU">
+
+  <!-- TABLE OF CONTENTS -->
+  <nav class="toc" data-cid="bIRxAk">
+    <h2 data-cid="HrXxV4">المحتويات</h2>
+    <ol data-cid="8CRN2s">
+      <li data-cid="cFs26m"><a href="#nutrition" data-cid="vDOwLA">أساسيات التغذية والسعرات</a></li>
+      <li data-cid="9a9V8V"><a href="#steps-water" data-cid="XTW05Y">الخطوات اليومية والماء والنوم</a></li>
+      <li data-cid="BB-Enw"><a href="#supplements" data-cid="8DDNlO">الفيتامينات والمعادن والمكملات</a></li>
+      <li data-cid="8dqq0M"><a href="#schedule" data-cid="Qfjqzq">جدول التمرين الأسبوعي</a></li>
+      <li data-cid="Tb6HSA"><a href="#cardio" data-cid="8SGMAU">الكارديو</a></li>
+      <li data-cid="8It3vD"><a href="#diet" data-cid="a1uP1X">نظام الأكل والماكروز</a></li>
+      <li data-cid="xxUh-H"><a href="#food-tips" data-cid="rM_pAq">معلومات مهمة عن الأكل</a></li>
+      <li data-cid="XKvCfk"><a href="#skincare" data-cid="iCR-4X">العناية بالبشرة والشعر وتنشيف الوجه</a></li>
+      <li data-cid="W60ZMg"><a href="#advice" data-cid="amxjDx">نصائح وأخطاء تجنبتها</a></li>
+    </ol>
+  </nav>
+
+  <!-- ═══ 1. NUTRITION ═══ -->
+  <article class="section" id="nutrition" data-cid="zawDCK">
+    <h2 class="section-title" data-cid="oozq-E"><span class="num" data-cid="6-2ANT">1</span> أساسيات التغذية والسعرات</h2>
+
+    <h3 class="sub-title" data-cid="fBF9n0">البروتين</h3>
+    <p data-cid="kF9vcW">اضرب وزنك بالكيلو على 1.6 أو 2.2 لتحديد احتياجك اليومي من البروتين. أدخل هذه الكمية يومياً بدون أي عذر.</p>
+    <div class="example-block" data-cid="0cb04W">مثال: 1.6 × 70 = 112g بروتين يومياً</div>
+
+    <h3 class="sub-title" data-cid="i2XtlB">حساب السعرات وعجز السعرات</h3>
+    <p data-cid="plzRU_">ادخل على هذا الموقع، عبّي معلوماتك، وسيعطيك محافظة السعرات:</p>
+    <div class="box-info" style="word-break:break-all;" data-cid="nxtIC5">
+      <a href="https://www.calculator.net/calorie-calculator.html" style="color:#0d47a1;" target="_blank" data-cid="4GALKk">
+        https://www.calculator.net/calorie-calculator.html
+      </a>
+    </div>
+    <p data-cid="QuP5xz">انقص منها على الأقل 300 سعرة وابدأ تدريجياً تنقص كل ما تشوف ما يثبت وزنك.</p>
+
+    <figure data-cid="yUg8ZI">
+      <p class="editor-empty-block" data-cid="i2Dfkk"><br data-cid="DrMF-7"></p><img src="https://static-us-img.skywork.ai/prod/nexus/1777488904/cropped_image_9_1777488904854934507.jpg" alt="حاسبة السعرات" data-cid="AseXV8">
+      <figcaption data-cid="VZN0dt">مثال على نتيجة حاسبة السعرات</figcaption>
+    </figure>
+  </article>
+
+  <hr class="section-hr" data-cid="i3IyM_">
+
+  <!-- ═══ 2. STEPS / WATER / SLEEP ═══ -->
+  <article class="section" id="steps-water" data-cid="5H8oTe">
+    <h2 class="section-title" data-cid="vERqST"><span class="num" data-cid="pu29rQ">2</span> الخطوات اليومية · الماء · النوم · التمرين</h2>
+
+    <h3 class="sub-title" data-cid="h-kXkI">الخطوات اليومية</h3>
+    <ul class="checklist" data-cid="zUSe8i">
+      <li data-cid="I4HZmG">لازم تسكر <span class="highlight" style="background-color:#FEE5E7" data-cid="VgEWWF">10,000</span> خطوة يومياً كحد أدنى مهما كان وضعك — وكل ما زدت كان أفضل.</li>
+      <li data-cid="_coLJl">استغل كل أوقات فراغك في المشي، عندك 24 ساعة في يومك.</li>
+      <li data-cid="cazbxf">تطبيق Health في الـ iPhone يحسبلك خطواتك من اليوم اللي شريت فيه تلفونك — ادخل عليه وشوف كم تمشي وحاول تتطور.</li>
+    </ul>
+
+    <figure data-cid="T73nuU">
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777488904/cropped_image_1_1777488904537356222.jpg" alt="تطبيق الخطوات" data-cid="8373cI">
+      <figcaption data-cid="RSYdQA">تتبع الخطوات اليومية</figcaption>
+    </figure>
+
+    <h3 class="sub-title" data-cid="S3oa0_">الماء</h3>
+    <div class="box-info" data-cid="wxbez9">تسكير احتياج الماء من أهم الأشياء، خاصة إذا تتمرن — <strong data-cid="K0OQpP">3 لتر يومياً على الأقل.</strong></div>
+
+    <h3 class="sub-title" data-cid="Y8aEYx">التمرين</h3>
+    <ul class="checklist" data-cid="osNzkU">
+      <li data-cid="Ezfv3p">لازم على الأقل 4 أيام بالأسبوع تمرين قوي — كل ما زدت كان أفضل لأنك في عجز سعرات.</li>
+      <li data-cid="4t-tpQ">عدات قليلة، وزن ثقيل.</li>
+      <li data-cid="pfT_63">مهم جداً توصل للفشل العضلي.</li>
+    </ul>
+
+    <h3 class="sub-title" data-cid="GpK119">النوم</h3>
+    <div class="box-tip" data-cid="PFuogd">لازم تسكر على الأقل 7 ساعات نوم يومياً — يفيدك في كل شيء في حياتك، مو بس بناء العضلات.</div>
+  </article>
+
+  <hr class="section-hr" data-cid="RhogBK">
+
+  <!-- ═══ 3. SUPPLEMENTS ═══ -->
+  <article class="section" id="supplements" data-cid="qF_hDB">
+    <h2 class="section-title" data-cid="ncKnz4"><span class="num" data-cid="x1OcKe">3</span> الفيتامينات والمعادن والمكملات</h2>
+
+    <h3 class="sub-title" data-cid="qijfeI">الفيتامينات والمعادن (Micronutrient Deficiencies)</h3>
+    <p data-cid="5JKNJo">افحص دمك واسأل الدكتور شو ناقص عندك (حديد، فيتامينات، إلخ…) وخذ مكملات تسكر النقص.</p>
+
+    <h3 class="sub-title" data-cid="mNVxfV">أهم الأشياء اللي ساعدتني كثير</h3>
+
+    <div class="supp-grid" data-cid="_4eha_">
+      <div class="supp-card" data-cid="WWqNyB">
+        <div class="supp-name" data-cid="s5PZjD">Vitamin D3</div>
+        <div class="supp-brand" data-cid="GhCY_l">California Gold Nutrition — Vitamin D3, 125 mcg (5,000 IU)</div>
+        <div class="supp-dose" data-cid="McqX6j">حبة واحدة يومياً</div>
+      </div>
+      <div class="supp-card" data-cid="8N_kd7">
+        <div class="supp-name" data-cid="CsJfoo">Omega 3</div>
+        <div class="supp-brand" data-cid="oMfGeO">NOW Foods – Super Omega EPA Fish Oil, 120 Softgels</div>
+        <div class="supp-dose" data-cid="TV__vY">حبتين يومياً قبل النوم</div>
+      </div>
+      <div class="supp-card" data-cid="cGULm8">
+        <div class="supp-name" data-cid="xpgsx0">Magnesium</div>
+        <div class="supp-brand" data-cid="_5lE9_">Doctor's Best – High Absorption Magnesium, 100 mg per tablet</div>
+        <div class="supp-dose" data-cid="cQWoiC">حبتين يومياً قبل النوم</div>
+      </div>
+      <div class="supp-card" data-cid="IEjtKD">
+        <div class="supp-name" data-cid="aUgY1Q">Creatine</div>
+        <div class="supp-brand" data-cid="PIabLu">California Gold Nutrition, Sport, Pure Creatine Monohydrate</div>
+        <div class="supp-dose" data-cid="8c5GuQ">سكوب واحد يومياً</div>
+      </div>
+      <div class="supp-card" data-cid="vnzzEK">
+        <div class="supp-name" data-cid="jScx5u">Collagen</div>
+        <div class="supp-brand" data-cid="lAhNpV">California Gold Nutrition, CollagenUP®, Hydrolyzed Marine</div>
+        <div class="supp-dose" data-cid="eJq-BD">سكوب واحد يومياً</div>
+      </div>
+    </div>
+
+    <div class="box-tip" data-cid="gtxoUy">تحصلها كلها في <strong data-cid="kDyZLT">iHerb</strong></div>
+
+    <div style="display:flex; flex-wrap:wrap; gap:12px; margin:20px 0; justify-content:center;" data-cid="GV-07r">
+      <figure style="margin:0; flex:1; min-width:140px; max-width:180px;" data-cid="5K86os">
+        <img src="https://static-us-img.skywork.ai/prod/nexus/1777488904/cropped_image_15_1777488904713566770.jpg" alt="مكمل 1" data-cid="BQoMup" class="" style="width: 199px; height: 411.884px; max-width: 199px; max-height: 411.884px;">
+      </figure>
+      <figure style="margin:0; flex:1; min-width:140px; max-width:180px;" data-cid="SHZa8D">
+        
+      </figure>
+      <figure style="margin:0; flex:1; min-width:140px; max-width:180px;" data-cid="KExjYX">
+        
+      </figure>
+      <figure style="margin:0; flex:1; min-width:140px; max-width:180px;" data-cid="rzgQ0T">
+        
+      </figure>
+      <figure style="margin:0; flex:1; min-width:140px; max-width:180px;" data-cid="LejYXu">
+        
+      </figure>
+    </div>
+  </article>
+
+  <hr class="section-hr" data-cid="VC90dv">
+
+  <!-- ═══ 4. WORKOUT SCHEDULE ═══ -->
+  <article class="section" id="schedule" data-cid="CFKs8c">
+    <h2 class="section-title" data-cid="Q9TxQK"><span class="num" data-cid="raFK9v">4</span> جدول التمرين الأسبوعي</h2>
+
+    <h3 class="sub-title" data-cid="C5cfiq">النظام العام</h3>
+    <ul class="checklist" data-cid="BaNa9n">
+      <li data-cid="feHvve">كل التمارين جلستين فقط ووزن توصل فيه للفشل في ثامن عدة.</li>
+      <li data-cid="7E9w6j">أوزان ثقيلة وعدات قليلة.</li>
+      <li data-cid="-y1M0T">الراحة بين الجولات: 3 دقائق على الأقل.</li>
+      <li data-cid="_6rc8I">حاول تزيد أوزانك كل أسبوع.</li>
+      <li data-cid="Vu8nQj">مهم جداً توصل للفشل العضلي.</li>
+      <li data-cid="83OQLd">إذا ما تعرف تضبط التكنيك، ابحث اسم التمرين وشوف التكنيك الصحيح وطبق نفسه.</li>
+    </ul>
+
+    <h3 class="sub-title" data-cid="CbgmME">جدولي الخاص</h3>
+
+    <div class="day-block" data-cid="v-HeUb">
+      <div class="day-header" style="background:#c0392b;" data-cid="f3iqRF">الاثنين — صدر + بطن + باي</div>
+      <div class="day-body" data-cid="FFQmge">
+        <ul class="checklist" data-cid="rWjiZL">
+          <li data-cid="76qf6e">تمرين صدر علوي (Press)</li>
+          <li data-cid="0f0sQT">تمرين صدر متوسط (فراشة)</li>
+          <li data-cid="tgeZ52">تمرين صدر سفلي (Cable)</li>
+          <li data-cid="DqGD5U">Preacher Curl للباي</li>
+          <li data-cid="JsSuz8">Bayesian Curl للباي</li>
+          <li data-cid="fiHz0J">تمرين بطن (seated abs machine)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-block" data-cid="CUFcGt">
+      <div class="day-header" style="background:#2980b9;" data-cid="1rMPAP">الثلاثاء — ظهر</div>
+      <div class="day-body" data-cid="hd74mC">
+        <ul class="checklist" data-cid="pDKvsS">
+          <li data-cid="ozi06g">Pull-ups (إذا ما تقدر استخدم جهاز مساعد وحاول تطور عداتك)</li>
+          <li data-cid="Cwwc5n">T-Bar Row</li>
+          <li data-cid="O9y3j7">Lat Pulldown (Cable)</li>
+          <li data-cid="ymdF4C">Seated Row</li>
+          <li data-cid="ia6w41">تمرين ترابيس (Cable)</li>
+          <li data-cid="uRgcEb">تمرين رقبة (Dumbbell)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-block" data-cid="qh4zc5">
+      <div class="day-header" style="background:#27ae60;" data-cid="Q-6y8H">الأربعاء — أكتاف + أيد كاملة</div>
+      <div class="day-body" data-cid="1uEe5-">
+        <ul class="checklist" data-cid="OZgUiI">
+          <li data-cid="Qcf6FS">كتف جانبي (Dumbbell)</li>
+          <li data-cid="PAr4KF">كتف جانبي (Cable)</li>
+          <li data-cid="UXbVMH">كتف أمامي (Machine)</li>
+          <li data-cid="BrAgGe">كتف أمامي (Dumbbell)</li>
+          <li data-cid="YYd0Vy">كتف خلفي (فراشة)</li>
+          <li data-cid="jN2Y2B">Triceps Cable Pushdown</li>
+          <li data-cid="mDGsHN">Triceps Overhead Cable</li>
+          <li data-cid="3o6Mwx">Hammer Curl</li>
+          <li data-cid="Spoi9n">Seated Curl</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-block" data-cid="pkMXQh">
+      <div class="day-header" style="background:#c0392b;" data-cid="6irZBs">الخميس — صدر + بطن (بدون باي)</div>
+      <div class="day-body" data-cid="0LBR7g">
+        <p style="font-size:0.9rem;color:#888;margin-bottom:10px;" data-cid="OTUZYY">نفس يوم الاثنين بدون باي</p>
+        <ul class="checklist" data-cid="JZSXUX">
+          <li data-cid="4NYrIZ">صدر علوي Press</li>
+          <li data-cid="_Y1IEA">صدر متوسط فراشة</li>
+          <li data-cid="sdDhBK">صدر سفلي Cable</li>
+          <li data-cid="wDdmqI">تمرين بطن (seated abs machine)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-block" data-cid="gHPDYt">
+      <div class="day-header" style="background:#2980b9;" data-cid="2Sqk_K">الجمعة — ظهر + تراي</div>
+      <div class="day-body" data-cid="O1NLEA">
+        <ul class="checklist" data-cid="VNzOY1">
+          <li data-cid="ona5a9">Pull-ups</li>
+          <li data-cid="IlZHWb">T-Bar Row</li>
+          <li data-cid="Uz8qK6">Lat Pulldown</li>
+          <li data-cid="Z71SuQ">Seated Row</li>
+          <li data-cid="tXFSN9">ترابيس</li>
+          <li data-cid="6uMmuA">Triceps Pushdown</li>
+          <li data-cid="zV8Z4G">Triceps Overhead</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="day-block" data-cid="AAIAZd">
+      <div class="day-header" style="background:#7f8c8d;" data-cid="LUcjJu">السبت — راحة</div>
+      <div class="day-body" data-cid="wvrIJI">
+        <p style="font-size:0.95rem;color:#555;" data-cid="tIISSA">يوم راحة كامل.</p>
+      </div>
+    </div>
+
+    <div class="day-block" data-cid="w_Nr1E">
+      <div class="day-header" style="background:#d4a017; color:#111;" data-cid="CbbUqr">الأحد — أرجل</div>
+      <div class="day-body" data-cid="R7mWE3">
+        <ul class="checklist" data-cid="tsCX56">
+          <li data-cid="HL9zt3">Squat</li>
+          <li data-cid="wAPaIr">Leg Press</li>
+          <li data-cid="s4r7t1">Leg Curl (خلفي)</li>
+          <li data-cid="_xik_P">Calf Raises</li>
+          <li data-cid="LH5AiN">Adductor (داخلي)</li>
+          <li data-cid="CpkA7G">Hip Thrust (Glutes)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box-tip" data-cid="QZixqM">
+      <strong data-cid="5tKJ86">نصيحة:</strong> في كل تمرين ابدأ بأضعف جزء في العضلة — مثلاً أكتاف: جانبي أول / ظهر: lats أول.
+    </div>
+  </article>
+
+  <hr class="section-hr" data-cid="_VA5AU">
+
+  <!-- ═══ 5. CARDIO ═══ -->
+  <article class="section" id="cardio" data-cid="SijfjX">
+    <h2 class="section-title" data-cid="OG32BZ"><span class="num" data-cid="017gfg">5</span> الكارديو</h2>
+
+    <p data-cid="EKtTHk">أنا شخصياً بديت رحلتي بالدرج وكنت أرقى أرقام مو طبيعية، بس بعدين اكتشفت إنه مش أفضل جهاز لحرق الدهون. أغلب الناس تفكر إن الركض هو اللي يحرق الدهون — وهذا غلط. لما تركض يستخدم جسمك السكر في جسمك للطاقة، فعشان جسمك يستخدم دهونك للطاقة يقولك تمشي على treadmill.</p>
+
+    <div class="box-info" data-cid="W8ZfLN">المشي يكون على <strong data-cid="EYZAO_">incline</strong> (ميلان)</div>
+
+    <h3 class="sub-title" data-cid="62NFoH">الإعدادات اللي اعتمدتها</h3>
+    <ul class="checklist" data-cid="4_j2Tq">
+      <li data-cid="pwcBGz">المدة: نص ساعة</li><li data-cid="iSnaMn" class="editor-empty-block">السرعه:  3.3<br data-cid="WqlPqC"></li><li data-cid="nHpqb4" class="">   12<span data-cid="PXKaQf" style="color: rgb(34, 34, 34); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(247, 248, 250); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><span class="font" style="font-family:Cairo, &quot;Segoe UI&quot;, Arial, sans-serif" data-cid="h4U59k"><span class="size" style="font-size:15.52px" data-cid="5QmqDv"><span class="letter-spacing" style="letter-spacing: normal" data-cid="XGgIRX"><span data-cid="I4dOLa">&nbsp;</span></span></span></span></span>incline <br data-cid="mTRwje"></li>
+    <img src="https://static-us-img.skywork.ai/prod/nexus/1777488904/cropped_image_4_1777488904814985113.jpg" alt="إعدادات الكارديو" data-cid="NVvZ1V" style="width: 282px; height: 253.8px; max-width: 282px; max-height: 253.8px;" class=""></ul>
+
+    <figure data-cid="Skx8dC">
+      
+      <figcaption data-cid="1WI99Q">إعدادات الـ treadmill المعتمدة</figcaption>
+    </figure>
+  </article>
+
+  <hr class="section-hr" data-cid="yYkXQ6">
+
+  <!-- ═══ 6. DIET ═══ -->
+  <article class="section" id="diet" data-cid="qO6Wqe">
+    <h2 class="section-title" data-cid="WC-WMZ"><span class="num" data-cid="OazJoG">6</span> نظام الأكل</h2>
+
+    <div class="box-warning" data-cid="6N5Ne9">
+      <strong data-cid="hI74Tb">ملاحظة مهمة</strong> — والله العظيم الأكل ما يهم بالضبط شو تاكل. أنا بديت رحلتي بأكل مطاعم واكل مش نضيف، بس كنت أتأكد إني أكون في <span class="highlight" style="background-color:#F3E9FE" data-cid="ID203b">عجز سعرات</span>. أهم شيء إنك: تدخل احتياجك من <span class="highlight" style="background-color:#FCECDE" data-cid="xWbMRM">البروتين </span>· تدخل احتياجك من الدهون · وتكون في <span class="highlight" style="background-color:#F3E9FE" data-cid="uOgjI5">عجز سعرات.</span>
+    </div>
+
+    <p data-cid="CocpLP">الحسبة صراحه<span class="s1" data-cid="dUicFf"> </span>ممله<span class="s1" data-cid="K76l9B"> </span>وتقتل<span class="s1" data-cid="OcnPex"> </span>الشغف<span class="s1" data-cid="6-JAxm"> </span>مرات<span class="s1" data-cid="2W6OQU"> </span>فا<span class="s1" data-cid="U-lZ0M"> </span>افضل<span class="s1" data-cid="SoFGXb"> </span>شي<span class="s1" data-cid="VqOa_d"> </span>تسويلك<span class="s1" data-cid="fBTVsJ"> </span>اكثر<span class="s1" data-cid="5lT0CK"> </span>عن<span class="s1" data-cid="1mlrE6"> </span>وجبه<span class="s1" data-cid="k1a7rX"> </span>تحسبهم<span class="s1" data-cid="mYZdt4"> </span>كلهم<span class="s1" data-cid="ChKrjv"> </span>ويكون<span class="s1" data-cid="0nNqEv"> </span>فيها<span class="s1" data-cid="g7MNUY"> </span>اشياء<span class="s1" data-cid="wBftlk"> </span>تحب تاكلها<span class="s1" data-cid="SMQ2-G"> </span>وتقعد<span class="s1" data-cid="fGa_9j"> </span>تكررهم<span class="s1" data-cid="vt_WhN"> </span>علي<span class="s1" data-cid="U-JjFE"> </span>حسب<span class="s1" data-cid="VldZdb"> </span>مدخولك<span class="s1" data-cid="imYjaG"> </span>من<span class="s1" data-cid="s3EmwV"> </span>السعرات.</p>
+
+    <h3 class="sub-title" data-cid="KDEah8">كيف تحسب احتياجك</h3>
+    <p data-cid="73u_gx">لازم تحسب احتياجك. وإذا تبي تسأل ChatGPT:</p>
+    <div class="example-block" data-cid="Q5CsLc">
+      اكتب: <strong data-cid="1JESe_">"calculate my macros"</strong><br data-cid="qBJmGS">
+      وبيطلبك معلومات وبعدها بيقولك.
+    </div><div class="example-block" data-cid="45emSJ"><span class="highlight" style="background-color:#FEE5E7" data-cid="CvHAN0">اخر نقطه، انا لو ابي اقص عليك بحطلك وجبات كثيره فلملف وبقولك هاذا الي ضبط معاي لاكن والله حرفياً هذي وجباتي ماغيرها بس اقعد اكررها لاني حافض سعراتها والماكروز. بس من بين فتره وفتره اطبخ لي طبخه من التكتوك كا تغيير حلو.</span><br data-cid="RrH4Xj"></div>
+
+    <p dir="rtl" class="p1" data-cid="wedf3e"><b data-cid="r825QL"><span class="s1" data-cid="GGMlqT"><span class="size" style="font-size: 20px" data-cid="HvHoOs">🕒</span></span><span class="s2" data-cid="QgZ7ZQ"><span class="size" style="font-size: 20px" data-cid="h1pnUf"> </span></span><span class="size" style="font-size: 20px" data-cid="Rj6gEL">نضامي</span><span class="s2" data-cid="iw3fB3"><span class="size" style="font-size: 20px" data-cid="akr43O"> </span></span><span class="size" style="font-size: 20px" data-cid="-n8H6c">فلأكل</span></b></p><p dir="rtl" class="p2 editor-empty-block" data-cid="Uf9SyF"><br data-cid="8VExVy"></p><p dir="rtl" class="p1" data-cid="vzS5E1">من<span class="s2" data-cid="WrDAkr"> </span>الصبح<span class="s2" data-cid="roK51N"> </span>إلى<span class="s2" data-cid="jR6ksE"> </span>العصر<span class="s2" data-cid="YOSXMY">: </span>صيام<span class="s2" data-cid="Apayxt"> (</span>ماء<span class="s2" data-cid="PwwzVj"> </span>فقط<span class="s2" data-cid="5kA2sP">)</span></p><p dir="rtl" class="p2 editor-empty-block" data-cid="pP-L2b"><br data-cid="-4vwKo"></p><p dir="rtl" class="p3" data-cid="OtJ25C">⸻</p><p dir="rtl" class="p1" data-cid="ZnDQLU"><span class="s1" data-cid="TAQp_U">🍗</span><span class="s2" data-cid="t3YgAN"> </span>الغداء</p><p dir="rtl" class="p4" data-cid="2fzTYw">•<span class="Apple-tab-span" data-cid="e6zd1c"> </span>200g <span class="s3" data-cid="McCH00">صدر</span> <span class="s3" data-cid="t3MiGs">دجاج</span> (Airfryer)</p><p dir="rtl" class="p1" data-cid="8zzfEw"><span class="s2" data-cid="9tzjJ2">•<span class="Apple-tab-span" data-cid="c0sz0N"> </span>120g </span>رز<span class="s2" data-cid="69BUPJ"> </span>أبيض<span class="s2" data-cid="ozsdiW"> </span>مطبوخ</p><p dir="rtl" class="p1" data-cid="TQz3wQ"><span class="s2" data-cid="FHORzZ">•<span class="Apple-tab-span" data-cid="05rIEh"> </span></span>ملعقة<span class="s2" data-cid="b3p1ov"> </span>زيت<span class="s2" data-cid="I-5kXC"> </span>زيتون</p><p dir="rtl" class="p3" data-cid="PipAlv">⸻</p><p dir="rtl" class="p2 editor-empty-block" data-cid="frKJt_"><br data-cid="yYt8gY"></p><p dir="rtl" class="p1" data-cid="57nggY"><span class="s2" data-cid="yA2GwQ"><span class="Apple-converted-space" data-cid="yBvT2U">&nbsp;</span></span><span class="s1" data-cid="5aPu3U">🍌</span><span class="s2" data-cid="N-EkfV"> </span>سناك<span class="s2" data-cid="Etvwmo"> </span>قبل<span class="s2" data-cid="xTdP__"> </span>التمرين</p><p dir="rtl" class="p2 editor-empty-block" data-cid="6K-tK0"><br data-cid="bmzZEB"></p><p dir="rtl" class="p1" data-cid="iZdmAL"><span class="s2" data-cid="mXSl4o">•<span class="Apple-tab-span" data-cid="5CnydJ"> </span></span>موزه</p><p dir="rtl" class="p4" data-cid="ECUgIU">•<span class="Apple-tab-span" data-cid="UQY8NF"> </span>100g <span class="s3" data-cid="m4Cji8">توت</span> <span class="s3" data-cid="bUfU2U">ازرق</span></p><p dir="rtl" class="p2 editor-empty-block" data-cid="DuJKCE"><br data-cid="3QvmN2"></p><p dir="rtl" class="p3" data-cid="JXSyZF">⸻</p><p dir="rtl" class="p2 editor-empty-block" data-cid="UG8Ctv"><br data-cid="tlXopw"></p><p dir="rtl" class="p1" data-cid="JWjMen"><span class="s1" data-cid="53qqZQ">🌙</span><span class="s2" data-cid="Rdt8Bq"> </span>العشاء</p><p dir="rtl" class="p2 editor-empty-block" data-cid="9GgasV"><br data-cid="LmY7Ji"></p><p dir="rtl" class="p1" data-cid="CXzhEc"><span class="s2" data-cid="NgIPhz">•<span class="Apple-tab-span" data-cid="SWnykH"> </span></span>علبة<span class="s2" data-cid="vwWQXx"> </span>تونة</p><p dir="rtl" class="p1" data-cid="0IyCnA"><span class="s2" data-cid="fp4o1C">•<span class="Apple-tab-span" data-cid="1gN16g"> </span>4 </span>بيضات</p><p dir="rtl" class="p1" data-cid="q_c-CJ"><span class="s2" data-cid="VzGt4j">•<span class="Apple-tab-span" data-cid="7ivP7e"> </span></span>شريحتين<span class="s2" data-cid="D9Mv6q"> </span>توست<span class="s2" data-cid="HObeQs"> </span>أسمر</p><p dir="rtl" class="p1" data-cid="LBcf0Y"><span class="s2" data-cid="fgMx2R">•<span class="Apple-tab-span" data-cid="e-H7C4"> </span>170g </span>زبادي<span class="s2" data-cid="HPE4sW"> </span>يوناني<span class="s2" data-cid="kjXaw0"> </span>قليل<span class="s2" data-cid="CodnM7"> </span>الدسم</p><p dir="rtl" class="p2 editor-empty-block" data-cid="B3BKn4"><br data-cid="Kn5bKV"></p><p dir="rtl" class="p3" data-cid="qWVczq">⸻</p><p dir="rtl" class="p2 editor-empty-block" data-cid="oS80i9"><br data-cid="7n_PCM"></p><p dir="rtl" class="p1" data-cid="8DVOrI"><span class="s1" data-cid="g81-hQ">📊</span><span class="s2" data-cid="TfVR3T"> </span>الماكروز<span class="s2" data-cid="qao9_6">:</span></p><p dir="rtl" class="p4" data-cid="gWU3D6">•<span class="Apple-tab-span" data-cid="u9xdDE"> </span>1500-1600 <span class="s3" data-cid="EzJzvJ">سعرة</span></p><p dir="rtl" class="p4" data-cid="S2CqKt">•<span class="Apple-tab-span" data-cid="UpDgCg"> </span>140g <span class="s3" data-cid="0JtPfa">بروتين</span></p><p dir="rtl" class="p4" data-cid="m-1qIH">•<span class="Apple-tab-span" data-cid="Q24i9i"> </span>90g <span class="s3" data-cid="vLBeT3">كارب</span></p><p dir="rtl" class="p4" data-cid="bA9v-1">•<span class="Apple-tab-span" data-cid="O35ddj"> </span>63g <span class="s3" data-cid="-D6w0P">دهون</span></p><p dir="rtl" class="p2 editor-empty-block" data-cid="N4LwQ_"><br data-cid="Qiffak"></p><p dir="rtl" class="p3" data-cid="4fZQSI">⸻</p><p dir="rtl" class="p2 editor-empty-block" data-cid="zPfqWE"><br data-cid="yvdrYj"></p><p dir="rtl" class="p1" data-cid="xsXtIO"><span class="s1" data-cid="yDfAXg">🍽️</span><span class="s2" data-cid="yA7WIL"> </span>اليوم<span class="s2" data-cid="GqezY2"> </span>الثاني</p><p dir="rtl" class="p2 editor-empty-block" data-cid="an_lvG"><br data-cid="qxe4B-"></p><p dir="rtl" class="p1" data-cid="L5zWIH">الغداء</p><p dir="rtl" class="p1" data-cid="CtyjpH"><span class="s2" data-cid="jwZ16L">•<span class="Apple-tab-span" data-cid="sLvPm8"> </span>4 </span>بيضات</p><p dir="rtl" class="p1" data-cid="1XedjT"><span class="s2" data-cid="icPq_P">•<span class="Apple-tab-span" data-cid="JIsCSZ"> </span>2 </span>توست<span class="s2" data-cid="fPAAfk"> </span>أسمر</p><p dir="rtl" class="p1" data-cid="pvqs1Z"><span class="s2" data-cid="CXflHl">•<span class="Apple-tab-span" data-cid="P25d8A"> </span></span>وملعقه<span class="s2" data-cid="OnEYfh"> </span>جبن<span class="s2" data-cid="BoMwgN"> </span>قليل<span class="s2" data-cid="uTJD6T"> </span>الدسم</p><p dir="rtl" class="p1" data-cid="VPPtgI"><span class="s2" data-cid="wTxrYJ">•<span class="Apple-tab-span" data-cid="GyeD30"> </span></span>موزة</p><p dir="rtl" class="p3" data-cid="gYGdin">⸻</p><p dir="rtl" class="p2 editor-empty-block" data-cid="8TXSaj"><br data-cid="xAg0SL"></p><p dir="rtl" class="p1" data-cid="uoKAg3"><span class="s2" data-cid="xb8iJd"><span class="Apple-converted-space" data-cid="F--wuF">&nbsp;</span></span><span class="s1" data-cid="wYMfIO">🍌</span><span class="s2" data-cid="BO9h5l"> </span>سناك<span class="s2" data-cid="9tR5HI"> </span>قبل<span class="s2" data-cid="yu_nnn"> </span>التمرين</p><p dir="rtl" class="p1" data-cid="zR2FUA"><span class="s2" data-cid="6hcSyo">•<span class="Apple-tab-span" data-cid="OiokCl"> </span></span>ماي<span class="s2" data-cid="bBXrF6"> </span>جوز<span class="s2" data-cid="x9F-Ko"> </span>الهند</p><p dir="rtl" class="p1" data-cid="fdl9CC"><span class="s2" data-cid="KsN4wJ">•<span class="Apple-tab-span" data-cid="HkRgUv"> </span></span>حبة<span class="s2" data-cid="e1USJn"> </span>برتقال</p><p dir="rtl" class="p2 editor-empty-block" data-cid="DPHMWS"><br data-cid="5m4wMd"></p><p dir="rtl" class="p1" data-cid="T0z3uK">العشاء</p><p class="p5 editor-empty-block" data-cid="-M9i64"><br data-cid="bxW8tX"></p><p dir="rtl" class="p4" data-cid="j4VnXH">•<span class="Apple-tab-span" data-cid="u_DYkL"> </span>200g <span class="s3" data-cid="eLqLjh">لحم</span> <span class="s3" data-cid="wr7Zor">بقري</span> <span class="s3" data-cid="RpRskK">قليل</span> <span class="s3" data-cid="_sEsV1">الدهن</span> (Steak)</p><p dir="rtl" class="p1" data-cid="Of61Tg"><span class="s2" data-cid="IdfjHg">•<span class="Apple-tab-span" data-cid="DjXNZ-"> </span>250g </span>بطاطا<span class="s2" data-cid="cU6WjU"> </span>مهروسة</p><p dir="rtl" class="p1" data-cid="ees4iK"><span class="s2" data-cid="ITpFtY">•<span class="Apple-tab-span" data-cid="VPqFNw"> </span></span>ملعقة<span class="s2" data-cid="oXotEV"> </span>زيت<span class="s2" data-cid="1bPfZN"> </span>زيتون</p><ul class="checklist" data-cid="Zp5P0Y">
+    </ul>
+  </article>
+
+  <hr class="section-hr" data-cid="BQW0M1">
+
+  <!-- ═══ 7. FOOD TIPS ═══ -->
+  <article class="section" id="food-tips" data-cid="MWUk1y">
+    <h2 class="section-title" data-cid="idXfRe"><span class="num" data-cid="mNFBf3">7</span> معلومات مهمة عن الأكل</h2>
+
+    <ul class="checklist" data-cid="y8CZyp">
+      <li data-cid="b498KX">اشرب المشروبات الغازية الزيرو — أهم سبب إنها تساعدك في تسكير احتياجك من الماي، وثانياً تعطيك شعور الشبع. ابحث وبتعرف إن هذي المشروبات ما تضرك، بالعكس تفيدك.</li>
+      <li data-cid="0jfTGX">لازم تاخذلك ميزان أكل — اللحوم بشكل عام تجي تقيس وزنها قبل الطبخ، وعكس الأرز/الباستا لازم تحسبه بعد الطبخ.</li>
+      <li data-cid="LunDw5">خذلك بخاخ زيت عشان ما تكثر زيت في أكلك.</li>
+      <li data-cid="jx2k7N">تبّل الدجاج بالزبادي اليوناني — يزيدلك البروتين وبنفس الوقت يحلي الطعم.</li>
+      <li data-cid="xCGeQ6">البهارات ما فيها سعرات فدلّع نفسك، بس أهم شيء تبتعد من الصوديوم الزايد.</li>
+      <li data-cid="8S1Y63">استخدم أكلات قليلة السعرات: الخضره، المشروم، الخيار والخ… نفس السعرات القليلة.</li>
+      <li data-cid="OtVvu4">ابتعد من الصوصات الجاهزة — فيها سعرات وسكر وهبل.</li>
+      <li data-cid="Vv9qXs">ابتعد من القلي بشكل كامل — الـ Airfryer هو صديقك الجديد.</li>
+    </ul>
+  </article>
+
+  <hr class="section-hr" data-cid="w3KNeD">
+
+  <!-- ═══ 8. SKINCARE / HAIR ═══ -->
+  <article class="section" id="skincare" data-cid="MrDlHa">
+    <h2 class="section-title" data-cid="haZVue"><span class="num" data-cid="5v0SND">8</span> العناية بالبشرة والشعر وتنشيف الوجه</h2>
+
+    <!-- Hair -->
+    <h3 class="sub-title" data-cid="63-bQ3">الشعر (تساقط وراثي)</h3>
+    <div class="box-warning" data-cid="feHlCX">إذا عندك تساقط وراثي ما عندك حل غير هذي الأدوية:</div>
+
+    <figure data-cid="O1HBDW">
+      
+      <figcaption data-cid="RlyOV3">أدوية علاج تساقط الشعر الوراثي</figcaption>
+    </figure>
+
+    <ul class="checklist" data-cid="o-QDKj">
+      <li data-cid="w5W4rC">Finasteride 1mg يومياً</li>
+      <li data-cid="Ejet8Q">بخاخ Minoxidil مرتين يومياً (قبل وبعد النوم)</li>
+      <li data-cid="TIvipT">Dermaroller مهم جداً مع المينوكسديل</li>
+    </ul>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin:20px 0; justify-content:center;" data-cid="0TJdTT">
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777488904/cropped_image_5_1777488904554702397.jpg" alt="منتج شعر 2" data-cid="n_B27J" style="width: 225px; height: 92px; max-width: 225px; max-height: 92px;" class=""><img src="https://static-us-img.skywork.ai/prod/nexus/1777488904/cropped_image_4_1777488904549609326.jpg" alt="منتج شعر 1" data-cid="p_9Rn9" class="" style="width: 142px; height: 125.864px; max-width: 142px; max-height: 125.864px;"><figure style="margin:0; flex:1; min-width:140px; max-width:200px;" data-cid="79Jx1t">
+        
+      <img src="https://static-us-img.skywork.ai/prod/nexus/1777488904/cropped_image_0_1777488904546397154.jpg" alt="أدوية الشعر" data-cid="0OjhWl" style="width: 183px; height: 160.633px; max-width: 183px; max-height: 160.633px;" class=""></figure>
+      <figure style="margin:0; flex:1; min-width:140px; max-width:200px;" data-cid="hb_aV8">
+        
+      </figure>
+    </div>
+
+    <div class="box-tip" data-cid="5HXPPm">الهرمونات: البروتين + الدهون تلعب دور كبير في صحة الشعر.</div>
+
+    <!-- Skincare -->
+    <h3 class="sub-title" data-cid="XPsz0t">البشرة</h3>
+
+    <div class="box-warning" data-cid="lHh4-y">
+      <strong data-cid="oQkP0u">أهم شيء:</strong> واقي شمس يومياً بدون عذر (الشمس تدمر البشرة).
+    </div>
+
+    <ul class="checklist" data-cid="Y-D1m7">
+      <li data-cid="TpR-LI">Epiduo Exfoliant — أكثر شيء ساعدني بشكل عظيم، بس لازم تصبر عليه.</li>
+      <li data-cid="a1t7QU">مرطب بشرة مرتين في اليوم (قبل وبعد النوم).</li>
+      <li data-cid="e4lo4i">غسول الوجه (cleanser) مرتين في اليوم (قبل وبعد النوم).</li>
+      <li data-cid="0nvmmA">أكثر شيء طبيعي يساعد البشرة هو شرب الماء وسد الاحتياج اليومي.</li><li data-cid="p8aJGH" class=""><span data-cid="nDzbPt" style="color: rgb(26, 26, 26); font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(247, 248, 250); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none; display: inline !important;"><span class="font" style="font-family:Cairo, &quot;Segoe UI&quot;, Arial, sans-serif" data-cid="7v7LhF"><span class="size" style="font-size:medium" data-cid="Vh_G0h"><span class="letter-spacing" style="letter-spacing: normal" data-cid="c-3AzT">والفيتامينات اللي ذكرتها فوق تساعد ايضاً كثير.</span></span></span></span><br data-cid="igj_Hc"></li>
+    </ul>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin:20px 0; justify-content:center;" data-cid="htcSr3">
+      <figure style="margin: 0px; flex: 1 1 0%; min-width: 140px; max-width: 200px;" data-cid="Tfq3Yk" class="">
+        
+      </figure>
+      <figure style="margin:0; flex:1; min-width:140px; max-width:200px;" data-cid="I9Hem_">
+        
+      </figure>
+      <figure style="margin:0; flex:1; min-width:140px; max-width:200px;" data-cid="wVqsqp">
+        
+      </figure>
+    </div>
+
+    <p data-cid="_8NZVk" class="editor-empty-block"></p><img src="https://static-us-img.skywork.ai/prod/nexus/1777488904/cropped_image_17_1777488904592137581.jpg" alt="منتج بشرة 3" data-cid="KAjeW8" class="" style="width: 145px; height: 161.111px; max-width: 145px; max-height: 161.111px;"><img src="https://static-us-img.skywork.ai/prod/nexus/1777488904/cropped_image_16_1777488904590319147.jpg" alt="منتج بشرة 2" data-cid="VopCNZ" class="" style="width: 123px; height: 165.519px; max-width: 123px; max-height: 165.519px;"><img src="https://static-us-img.skywork.ai/prod/nexus/1777488904/cropped_image_14_1777488904589640519.jpg" alt="منتج بشرة 1" data-cid="i_h7qD" class="" style="width: 76px; height: 169.843px; max-width: 76px; max-height: 169.843px;">
+
+    <!-- Jawline -->
+    <h3 class="sub-title" data-cid="X7pnUC">تنشيف الوجه (Jawline)</h3><p dir="rtl" class="p1" data-cid="hTVv5R">إذا<span class="s1" data-cid="H_Kqcp"> </span>وجهك<span class="s1" data-cid="cbrI7v"> </span>يحبس<span class="s1" data-cid="tEKGfH"> </span>سوائل<span class="s1" data-cid="zqF0xn">:</span></p><p dir="rtl" class="p1" data-cid="lW_U0k"><span class="s1" data-cid="cQi6yP">•<span class="Apple-tab-span" data-cid="EnmiMZ"> </span></span>قلل<span class="s1" data-cid="viCn6d"> </span>الصوديوم<span class="s1" data-cid="SvFlP2"> (</span>الملح<span class="s1" data-cid="t-ei1K">)</span></p><p dir="rtl" class="p1" data-cid="H7dL2S"><span class="s1" data-cid="HQFJ8X">•<span class="Apple-tab-span" data-cid="GIj56s"> </span></span>زيد<span class="s1" data-cid="wAqVC0"> </span>البوتاسيوم</p><p dir="rtl" class="p1" data-cid="madTuU"><span class="s1" data-cid="34NURG">•<span class="Apple-tab-span" data-cid="iODWtx"> </span></span>المشي<span class="s1" data-cid="8mPRAw"> </span>نفس<span class="s1" data-cid="XoRVEF"> </span>ماذكرت<span class="s1" data-cid="R6t3IH"> </span>فوق<span class="s1" data-cid="HONdTU"> </span>اقل<span class="s1" data-cid="fR70xY"> </span>شي<span class="s1" data-cid="alRmqc"> 10000 </span>خطوه<span class="s1" data-cid="Ofdkw7"><span class="Apple-converted-space" data-cid="47c8BL">&nbsp;</span></span></p><p dir="rtl" class="p1 editor-empty-block" data-cid="bidwqo"><span class="s1" data-cid="nM5k97"><span class="Apple-converted-space" data-cid="DsmsYb"><br data-cid="gjTHFZ"></span></span></p>
+    <p data-cid="m9Kmj_">أنا شخصياً قاطعت الملح بشكل كبير يعني مدخولي من الصوديوم قليل جداً — وهذا مش صحي جداً لكن هذا اللي فرّق معاي.</p>
+
+    <h3 class="sub-title" data-cid="ceH_n4">أفضل مصادر للبوتاسيوم</h3><p dir="rtl" class="p1" data-cid="cOT60j">•<span class="Apple-tab-span" data-cid="MUIV_0"> </span><span class="s1" data-cid="aaKNZO">موز</span></p><p dir="rtl" class="p2" data-cid="scrHsy"><span class="s2" data-cid="J2D8A6">•<span class="Apple-tab-span" data-cid="nDLnIX"> </span></span>ماء<span class="s2" data-cid="hclB6K"> </span>جوز<span class="s2" data-cid="1MGLoJ"> </span>الهند</p><p dir="rtl" class="p1" data-cid="BdKz6n">•<span class="Apple-tab-span" data-cid="Bd1lm0"> </span><span class="s1" data-cid="H7IIHD">بطاط</span><span class="Apple-converted-space" data-cid="LJTPfu">&nbsp;</span></p><p dir="rtl" class="p2" data-cid="nV8WqZ"><span class="s2" data-cid="QDV3-9">•<span class="Apple-tab-span" data-cid="S-L51h"> </span></span>الدجاج</p>
+    <p data-cid="M8rQ_l" class="editor-empty-block"></p>
+  </article>
+
+  <hr class="section-hr" data-cid="vLwOKu">
+
+  <!-- ═══ 9. TIPS & MISTAKES ═══ -->
+  <article class="section" id="advice" data-cid="FFgtmw">
+    <h2 class="section-title" data-cid="IELjpC"><span class="num" data-cid="e2lc9t">9</span> نصائح وأخطاء تجنبتها</h2>
+
+    <figure data-cid="4Lcq2D">
+      
+      <figcaption data-cid="-2o52p">ملخص النصائح والأخطاء</figcaption>
+    </figure>
+
+    <h3 class="sub-title" data-cid="R4KMNP">النصائح</h3>
+    <ul class="checklist" data-cid="f5Ie5o">
+      <li data-cid="mq3wpf">سو جدول تمرين ترتاح له، لا تهم لكلام أحد.</li>
+      <li data-cid="xo41Wu">امشي بين الجولات (3 دقائق) عشان تسكر خطواتك أسرع.</li>
+      <li data-cid="EpnGmW">كرر الوجبات عشان ما تحسب كل مرة.</li>
+      <li data-cid="oM8Qt3">لا توقف إذا ما شفت نتيجة بسرعة.</li>
+      <li data-cid="tlgAQn">لا توزن نفسك يومياً (جسمك يحبس سوائل — تحسبها دهون وهي مش كذلك).</li>
+      <li data-cid="vcX92C">قيس تطورك بالصور والمراية وصور نفسك كل يوم.</li>
+      <li data-cid="jRZTeo">لا تقارن نفسك إلا بنفسك.</li>
+      <li data-cid="v-VtTw">اختار نادي قريب منك لأنه إذا كان بعيد بتتكاسل 100%.</li>
+    </ul>
+
+    <h3 class="sub-title" data-cid="THYIu5">الأخطاء</h3>
+    <ul class="checklist" data-cid="eJf-EL">
+      <li data-cid="TggRHU"><strong data-cid="KWBQzd">اليوم المفتوح</strong> — أكبر خطأ بتسويه. أنا كنت إذا أبغي آكل وجبة من مطعم كنت أصوم يوم كامل واليوم اللي بعده آكل وجبة كاملة مش صحيه.</li>
+      <li data-cid="LGd0CQ">تغيير الخطة كل أسبوع (تمرين/دايت/نظام جديد) — اصبر على الأقل 4–6 أسابيع على أي شيء.</li>
+      <li data-cid="bUB1Pj">إهمال النوم (أقل من 7 ساعات) — يبطئ عليك النتيجة.</li>
+      <li data-cid="vMGofQ">تمرين بدون شدة أو فشل عضلي — الفشل العضلي مهم جداً.</li>
+      <li data-cid="p9nXiS">أكل "صحي" بدون حساب سعرات — لو تاكل كل لقمة في يومك صحية وما كنت في عجز، بتزيد دهون.</li>
+      <li data-cid="vIYE_Q">إهمال شرب الماي — الماي مهم جداً حرفياً في كل شيء ذكرته.</li>
+    </ul>
+
+    <div class="box-tip" data-cid="lvaNo_">
+      <strong data-cid="PprODd">الخلاصة:</strong>   
+   &nbsp; والله العضيم هاذا كل شي سويته عشان تفرق معاي ومستحيل اذا طبقتها كلها ماتفرق معك، اهم شي الاتزام بدون الاتزام مابيفيدك ولا شي ذكرته حرفياً. الله يقويكم .</div></article></div>وت31<!-- /container -->
+
+
+<p data-cid="4Virse"><br data-cid="EQPRuz"></p>
+</body></html>
